@@ -1,0 +1,22 @@
+{
+  "name": "spotify-tracker",
+  "version": "1.0.0",
+  "description": "Tracker de escuta do Spotify com playlists e análise por IA (Claude)",
+  "scripts": {
+    "test": "node --test",
+    "start": "node --env-file-if-exists=.env src/server.js",
+    "dev": "node --watch --env-file-if-exists=.env src/server.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.19.0",
+    "chart.js": "^4.6.3",
+    "express": "^5.3.0",
+    "fflate": "^0.8.4",
+    "zod": "^4.6.7"
+  },
+  "private": true
+}

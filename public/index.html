@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Spotify Tracker</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#overview" aria-label="Spotify Tracker — início">
+      <svg class="logo" viewBox="0 0 24 24" width="26" height="26" aria-hidden="true">
+        <rect x="3" y="11" width="4" height="10" rx="2"/><rect x="10" y="3" width="4" height="18" rx="2"/><rect x="17" y="8" width="4" height="13" rx="2"/>
+      </svg>
+      <h1>Spotify Tracker</h1>
+    </a>
+    <div class="topbar-right" id="topbar-right"></div>
+  </header>
+
+  <nav class="tabs" id="tabs" aria-label="Seções" hidden>
+    <a href="#overview" data-tab="overview">Visão geral</a>
+    <a href="#top" data-tab="top">Top</a>
+    <a href="#habits" data-tab="habits">Gêneros e hábitos</a>
+    <a href="#history" data-tab="history">Histórico</a>
+    <a href="#ai" data-tab="ai">Assistente IA</a>
+    <a href="#import" data-tab="import">Importar</a>
+  </nav>
+
+  <main id="view"></main>
+  <div id="toasts" class="toasts" aria-live="polite"></div>
+
+  <script src="/vendor/chart.js"></script>
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>

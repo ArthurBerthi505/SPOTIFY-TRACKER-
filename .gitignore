@@ -1,0 +1,8 @@
+node_modules/
+data/
+.env
+*.log
+
+# Modelos de IA e downloads parciais: são grandes e o app os baixa; não pertencem ao repositório.
+*.gguf
+*.part
