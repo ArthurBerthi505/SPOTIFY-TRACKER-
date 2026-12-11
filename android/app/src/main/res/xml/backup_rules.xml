@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android 11 e anteriores (backup automático para o Google Drive). Os segredos são criptografados
+     com uma chave que não sai do aparelho; copiá-los para outro aparelho só geraria arquivo ilegível. -->
+<full-backup-content>
+    <exclude domain="sharedpref" path="secrets.xml" />
+</full-backup-content>

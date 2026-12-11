@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <!-- Mantém o processador ligado enquanto o modelo do celular gera uma resposta (leva até alguns minutos). -->
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+
+    <application
+        android:name=".App"
+        android:allowBackup="true"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:label="@string/app_name"
+        android:supportsRtl="false"
+        android:theme="@style/Theme.Tracker"
+        android:usesCleartextTraffic="true">
+
+        <!-- Sem criptografia (http) só existe por causa do servidor de modelo aberto na sua rede, como o Ollama no PC
+             (http://192.168.x.x:11434). O Android não deixa liberar por faixa de IP, então a liberação é geral aqui e a
+             trava está no código: OpenAiCompatLlm só aceita http para endereços da própria rede ou do aparelho, e exige
+             https para qualquer outro. Todo o resto do app (Spotify, Anthropic, imagens) usa endereços https fixos. -->
+
+        <!-- O login do Spotify pode acontecer no navegador do aparelho (necessário para entrar com Google ou Facebook,
+             que não aceitam WebView embutida) ou numa WebView dentro do app. No primeiro caso, o navegador devolve o
+             usuário por spotifytracker://callback, que cai aqui. singleTask: volta para a mesma tela do app em vez de abrir outra.
+             Qualquer app pode enviar este endereço; por isso o "state" aleatório do login é conferido antes de aceitar o código. -->
+        <activity
+            android:name=".MainActivity"
+            android:configChanges="orientation|screenSize|keyboardHidden|uiMode"
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="spotifytracker" android:host="callback" />
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>
